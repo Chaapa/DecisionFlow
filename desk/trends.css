@@ -1,0 +1,953 @@
+/* Period selection, paired outcomes and cross-strategy charts */
+.period-context,
+.month-select,
+.flow-owner,
+.table-labels span,
+.paired-grid .rule-name,
+.saved-row > span:first-child,
+.series-toggle > span,
+.series-toggle i,
+.outcome-table > div > :first-child,
+.outcome-band .between > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.period-context {
+  gap: 12px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+.month-select {
+  position: relative;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 555;
+  line-height: 1.6;
+}
+.month-select select {
+  cursor: pointer;
+  appearance: none;
+  field-sizing: content;
+  padding: 1px 17px 1px 20px;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.month-select .ico {
+  position: absolute;
+  pointer-events: none;
+}
+.month-select .ico:last-child {
+  right: 0;
+}
+.month-select option {
+  color: var(--ink);
+}
+.period-context .context {
+  margin: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 12px;
+  font-size: 12px;
+}
+.stage-note {
+  border-left: 3px solid #d6aa59;
+  background: #fffbf0;
+  gap: 18px;
+  padding: 10px var(--pad);
+  color: #6b582f;
+  border-radius: 4px;
+  line-height: 1.45;
+  font-size: 12.5px;
+}
+.flow-owner {
+  font-size: 12px;
+  font-weight: 530;
+  white-space: nowrap;
+  color: var(--sub);
+}
+.flow-owner:hover,
+.paired-grid button:hover,
+.outcome-table button:hover,
+.saved-row:hover > span:first-child {
+  color: var(--blue);
+}
+.flowpanel .head {
+  flex-wrap: wrap;
+}
+.paired-grid {
+  display: grid;
+  grid-template-columns: 1.44fr 1.18fr 1.03fr 1fr 0.87fr 0.9fr;
+  align-items: stretch;
+  padding: 0 var(--pad);
+  gap: 10px;
+}
+.table-labels {
+  background: #fafbfc;
+  border-radius: 12px 12px 0 0;
+  color: var(--sub);
+  font-weight: 520;
+  font-size: 12px;
+  min-height: 31px;
+}
+.table-labels span:not(:first-child) {
+  justify-content: end;
+  text-align: right;
+}
+.paired-grid.nums {
+  border-top: 1px solid var(--rule);
+  min-height: 38px;
+}
+.paired-grid.nums button {
+  font-weight: 555;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.paired-grid.nums .rule-name {
+  font-size: 13px;
+  font-weight: 545;
+  letter-spacing: 0;
+  text-align: left;
+}
+.paired-grid.nums .rule-name .ico {
+  color: var(--muted);
+}
+.paired-grid.nums button small {
+  font-size: 11.5px;
+  font-weight: 440;
+  margin-left: 9px;
+  color: var(--muted);
+}
+.paired-grid button:not(.rule-name):hover,
+.outcome-table button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saved-list,
+.outcome-bars,
+.outcome-table,
+.quality-rows {
+  padding: 0 var(--pad) 14px;
+}
+.saved-row {
+  display: grid;
+  grid-template-columns: minmax(126px, 1fr) 1.1fr 54px;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  font-size: 12.5px;
+  min-height: 28px;
+}
+.saved-row b,
+.quality-rows b,
+.series-toggle b {
+  font-weight: 565;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.saved-axis {
+  position: relative;
+  height: 8px;
+  background: #f4f5f8;
+  border-radius: 2px;
+}
+.saved-axis:after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-right: 1px solid #9faabd;
+  left: 50%;
+}
+.saved-axis i {
+  position: absolute;
+  height: 100%;
+  border-radius: 1px;
+}
+.saved-rank .head {
+  padding-bottom: 8px;
+}
+.saved-rank .summary {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.trend-card .head h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trend-card .head {
+  gap: 9px 16px;
+}
+.plot-actions {
+  gap: 12px;
+}
+.plot-actions .select,
+.quality-trend .select {
+  font-size: 12.5px;
+  min-height: 32px;
+}
+.trends-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 25%);
+  padding: 4px var(--pad) 14px;
+  gap: 24px;
+}
+.trend-target {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.trend-lines {
+  min-height: 204px;
+  flex: auto;
+  position: relative;
+}
+.trend-lines svg {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  overflow: visible;
+}
+.trace {
+  transition: opacity 0.13s ease;
+}
+.series-key {
+  border-left: 1px solid var(--rule);
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.series-title {
+  color: var(--muted);
+  font-size: 11.5px;
+  min-height: 28px;
+  padding: 0 6px;
+  gap: 4px;
+}
+.series-title b {
+  font-weight: 505;
+}
+.series-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  min-height: 30px;
+  flex: auto;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.series-toggle > span {
+  font-weight: 490;
+  white-space: nowrap;
+}
+.series-toggle i {
+  display: inline-flex;
+  justify-content: center;
+  height: 14px;
+  width: 14px;
+  background: var(--series);
+  border: 1px solid var(--series);
+  color: white;
+  border-radius: 4px;
+}
+.series-toggle .ico {
+  stroke-width: 3;
+}
+.series-toggle[aria-pressed="false"] i {
+  background: white;
+  border-color: #cdd3dc;
+  color: transparent;
+}
+.series-toggle[aria-pressed="false"] {
+  color: #727c8a;
+}
+.series-toggle:hover {
+  background: #f1f5fa;
+}
+.series-toggle:hover i {
+  border-color: var(--series);
+}
+.trend-card .hint {
+  line-height: 1.5;
+}
+.months-row {
+  display: grid;
+  grid-template-columns: repeat(var(--periods), minmax(0, 1fr));
+  margin: 3px 5px 0 48px;
+  gap: 3px;
+}
+.stage-Training {
+  --stage: #4266bc;
+  --tint: #edf1fb;
+}
+.stage-Validation {
+  --stage: #966019;
+  --tint: #fbf1de;
+}
+.stage-Test {
+  --stage: #0c806a;
+  --tint: #e2f5ee;
+}
+.months-row button {
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+  padding: 5px 0;
+  border-radius: 6px;
+}
+.months-row small {
+  display: block;
+  color: var(--stage);
+  font-size: 11px;
+  font-weight: 490;
+}
+.months-row button[aria-pressed="true"],
+.months-row button:hover,
+.quality-rows button[aria-pressed="true"],
+.quality-rows button:hover {
+  background: var(--tint);
+}
+.months-row button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--stage);
+}
+.month-details {
+  grid-template-columns: 1.12fr 1fr;
+}
+.outcome-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.outcome-band .between {
+  font-size: 12px;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--sub);
+}
+.outcome-band b {
+  font-weight: 560;
+}
+.outcome-track {
+  display: flex;
+  gap: 1px;
+  margin-top: 7px;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.outcome-track i {
+  height: 100%;
+}
+.outcome-table > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.86fr;
+  text-align: right;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 12.5px;
+}
+.outcome-table > div + div {
+  border-top: 1px solid var(--rule);
+}
+.outcome-table > div:first-child {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.outcome-table button {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 555;
+}
+.outcome-table > div > :first-child {
+  text-align: left;
+}
+.month-details .summary {
+  font-size: 12.5px;
+  max-width: none;
+}
+.month-details .panel-bottom {
+  gap: 14px;
+}
+.month-details .hint {
+  line-height: 1.5;
+}
+.quality-rows > *,
+.quality-head {
+  display: grid;
+  grid-template-columns: 100px minmax(38px, 1fr) 50px 65px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 0 8px;
+  min-height: 36px;
+  border-radius: 6px;
+  text-align: right;
+  width: 100%;
+}
+.quality-rows > :has(> :nth-child(3):last-child) {
+  grid-template-columns: 100px minmax(38px, 1fr) 55px;
+}
+.quality-rows > * > :first-child {
+  text-align: left;
+}
+.quality-head {
+  font-size: 11.5px;
+  min-height: 24px;
+  color: var(--muted);
+}
+.quality-meter {
+  position: relative;
+  height: 9px;
+  background: #eff1f5;
+  border-radius: 2px;
+}
+.quality-meter i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  opacity: 0.81;
+}
+.quality-meter u {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid #192738;
+}
+.quality-trend .head {
+  padding-bottom: 10px;
+}
+.month-foot .head {
+  padding-block: 14px;
+}
+.month-foot .head h2 {
+  font-size: 15px;
+}
+#capacity-preview {
+  font-size: 12px;
+  margin-top: 14px;
+  color: var(--sub);
+}
+.shift-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 9px 0 17px;
+  font-size: 11.5px;
+}
+.shift-bars i,
+.threshold-track {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: #e6eaf1;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.shift-bars u,
+.threshold-track i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 4px;
+}
+.threshold-track {
+  background: #f2b478;
+  margin-top: 10px;
+}
+.threshold-track i {
+  background: #148674;
+  border-radius: 0;
+}
+.threshold-label {
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 4px;
+}
+@media (min-width: 976px) and (max-width: 1180px) {
+  nav {
+    gap: 15px;
+  }
+  .navbar {
+    gap: 16px;
+  }
+  .navbar nav button {
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .navbar .guide-button span,
+  .team-button span {
+    display: none;
+  }
+}
+@media (max-width: 1090px) {
+  .trends-body {
+    gap: 15px;
+  }
+  .month-details .head {
+    gap: 5px;
+  }
+  .outcome-band .between {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .series-key {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 975px) {
+  .intro .titleblock {
+    gap: 8px 14px;
+  }
+  .period-context {
+    margin-top: 0;
+  }
+  .paired-grid {
+    column-gap: 5px;
+  }
+  .table-labels {
+    font-size: 11.5px;
+  }
+  .paired-grid.nums .rule-name {
+    font-size: 12px;
+  }
+  .paired-grid.nums button {
+    font-size: 15px;
+  }
+  .paired-grid.nums button small {
+    font-size: 11px;
+    margin-left: 5px;
+  }
+  .trends-body {
+    grid-template-columns: minmax(0, 1fr) 215px;
+    gap: 12px;
+  }
+  .series-toggle {
+    font-size: 12px;
+    padding: 3px 4px;
+    min-height: 28px;
+  }
+  .series-title {
+    font-size: 10.5px;
+  }
+  .series-key {
+    padding-left: 8px;
+  }
+  .months-row button {
+    font-size: 11.5px;
+  }
+  .months-row small {
+    font-size: 10.5px;
+  }
+  .flow-owner,
+  .saved-row {
+    font-size: 11.5px;
+  }
+  .saved-row {
+    min-height: 26px;
+    grid-template-columns: 124px 1fr 45px;
+  }
+  .trend-card .head {
+    padding-bottom: 9px;
+  }
+  .trend-card .head .sub {
+    font-size: 11.5px;
+  }
+  .quality-rows > * {
+    grid-template-columns: 87px minmax(38px, 1fr) 43px 55px;
+    gap: 5px;
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .outcome-table > div:first-child .dot {
+    display: none;
+  }
+  .month-details .panel-bottom {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 739px) {
+  .month-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plot-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .trends-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trend-lines {
+    min-height: 195px;
+  }
+  .series-key {
+    padding: 8px 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 10px;
+  }
+  .series-title {
+    grid-column: span 2;
+    font-size: 11.5px;
+  }
+  .series-toggle {
+    font-size: 11.5px;
+    gap: 3px;
+  }
+  .series-toggle > span {
+    gap: 4px;
+  }
+  .trend-card .panel-bottom {
+    flex-wrap: wrap;
+  }
+  .flow-owner {
+    font-size: 12px;
+  }
+  .pair-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 8px var(--pad);
+  }
+  .paired-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 35px repeat(5, 29px);
+    gap: 0;
+    padding: 0;
+    text-align: right;
+  }
+  .paired-grid.nums {
+    border: none;
+  }
+  .paired-grid.nums .rule-name {
+    justify-content: end;
+    font-size: 11.5px;
+    white-space: normal;
+    text-align: right;
+    gap: 4px;
+  }
+  .paired-grid.nums .rule-name .ico {
+    display: none;
+  }
+  .paired-grid.nums .rule-name .dot {
+    flex-shrink: 0;
+  }
+  .paired-grid.nums button {
+    font-size: 14px;
+  }
+  .paired-grid.table-labels {
+    background: transparent;
+  }
+  .paired-grid.table-labels span {
+    justify-content: start;
+    text-align: left;
+  }
+  .paired-grid > *:not(:first-child) {
+    border-top: 1px solid var(--rule);
+  }
+  .period-context {
+    gap: 8px;
+  }
+  .period-context .context {
+    padding-left: 8px;
+    font-size: 11.5px;
+  }
+  .stage-note {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .month-select {
+    font-size: 11.5px;
+  }
+  .intro .titleblock {
+    gap: 3px 8px;
+  }
+}
+@media (max-width: 650px) {
+  .navbar nav {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  nav button .ico {
+    display: none;
+  }
+  .navbar nav button {
+    font-size: 12px;
+  }
+  .trend-card .panel-bottom .hint {
+    display: block;
+  }
+}
+@media (max-width: 500px) {
+  .trends-body {
+    padding-inline: 10px;
+  }
+  .series-key {
+    column-gap: 4px;
+  }
+  .series-toggle {
+    font-size: 10.5px;
+    letter-spacing: -0.01em;
+  }
+  .series-toggle i {
+    width: 12px;
+    height: 12px;
+  }
+  .months-row button {
+    font-size: 10.5px;
+  }
+  .months-row small {
+    font-size: 9.75px;
+  }
+  .trend-card .tabs button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+  .trend-card .select select {
+    font-size: 11.5px;
+    padding-inline: 8px 20px;
+  }
+  .plot-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stage-note {
+    font-size: 11.5px;
+  }
+  .shift-bars {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .outcome-table > div:first-child {
+    font-size: 10.5px;
+  }
+  .paired-grid.nums button small {
+    font-size: 10px;
+  }
+  .period-context .context {
+    margin: 0;
+  }
+  .intro .period-context {
+    display: flex;
+  }
+}
+@media (max-width: 405px) {
+  .navbar nav button {
+    font-size: 11px;
+  }
+  .table-labels span {
+    font-size: 11px;
+  }
+  .paired-grid.nums .rule-name {
+    font-size: 10.5px;
+  }
+  .period-context .context {
+    font-size: 11px;
+  }
+}
+@media (max-width: 369px) {
+  .navbar nav button {
+    font-size: 10px;
+  }
+  .months-row button {
+    font-size: 9.5px;
+  }
+  .months-row small {
+    font-size: 9px;
+    letter-spacing: -0.03em;
+  }
+  .series-key {
+    grid-template-columns: 1fr;
+  }
+  .series-title {
+    grid-column: 1;
+  }
+  .paired-grid.nums .rule-name .dot,
+  .paired-grid.nums button small {
+    display: none;
+  }
+}
+.trend-card .hint {
+  display: block;
+}
+.trend-card .hint .inline {
+  white-space: nowrap;
+  margin-left: 3px;
+}
+.trend-card .hint .inline svg {
+  vertical-align: middle;
+}
+.ledger h2 .dot {
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.ledger .head {
+  flex-wrap: wrap;
+}
+@media (max-width: 739px) {
+  .intro .period-context {
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-top: 4px;
+    gap: 8px;
+  }
+  .intro .period-context .context {
+    width: auto;
+    flex-basis: auto;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .quality-rows > :has(> :nth-child(3):last-child) {
+    grid-template-columns: 87px minmax(38px, 1fr) 55px;
+  }
+  .trend-card .plot-actions .select select {
+    padding-right: 25px;
+  }
+}
+@media (max-width: 354px) {
+  .period-context .context svg {
+    display: none;
+  }
+  .period-context .context,
+  .month-select {
+    font-size: 10px;
+  }
+}
+.detail-tools,
+.period-tools {
+  padding: 9px var(--pad);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.detail-tools {
+  grid-column: 1/-1;
+}
+.detail-tools + .table-labels {
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+.period-tools {
+  margin: 0 var(--pad) 10px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 11px;
+}
+.period-tools .row {
+  gap: 14px;
+}
+.period-tools .row > span,
+.metric-guide {
+  color: var(--sub);
+  font-size: 12px;
+}
+.metric-guide {
+  gap: 6px;
+}
+.metric-guide:hover {
+  color: var(--blue);
+}
+.detail-tools .tabs button,
+.period-tools .tabs button {
+  padding: 5px 13px;
+  font-size: 12px;
+}
+.empty-trend {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 12px;
+  color: var(--sub);
+  background: #f8fafc;
+  border-radius: 6px;
+  line-height: 1.55;
+  gap: 6px;
+}
+.empty-trend b {
+  font-weight: 550;
+  color: var(--ink);
+}
+.trend-target .months-row button {
+  min-width: 0;
+}
+@media (max-width: 975px) {
+  .period-tools .row > span,
+  .metric-guide {
+    font-size: 11.5px;
+  }
+  .period-tools .row {
+    gap: 9px;
+  }
+  .detail-tools .tabs button,
+  .period-tools .tabs button {
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 739px) {
+  .detail-tools {
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3px;
+  }
+  .detail-tools + .table-labels {
+    border-top: 0;
+  }
+  .metric-guide span {
+    display: none;
+  }
+  .period-tools {
+    gap: 5px;
+  }
+  .period-tools .link {
+    font-size: 11.5px;
+  }
+  .series-toggle {
+    flex-wrap: wrap;
+  }
+  .months-row {
+    gap: 2px;
+  }
+  .months-row button {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 430px) {
+  .detail-tools .tabs button,
+  .period-tools .tabs button {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+  .period-tools .link {
+    font-size: 10.5px;
+  }
+  .series-toggle {
+    font-size: 10.5px;
+  }
+  .curvepanel .head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .trend-card .plot-actions .select select {
+    max-width: 130px;
+  }
+}
+@media (max-width: 370px) {
+  .months-row small {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="288" viewBox="0 0 1040 288" role="img" aria-labelledby="title description">
+  <title id="title">Three alerts and one review per analyst</title>
+  <desc id="description">Each row lists the expected cost of automation and review by analysts R1 and R2. The joint solution assigns A to R2 for 3 units, B to R1 for 2.5 units and C to the model for 0.5 units. Total expected cost is 6.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #162a47; }
+      .section { font-size: 15px; font-weight: 700; fill:#586b83; letter-spacing: 1.1px; }
+      .column { font-size: 17px; fill: #4a607d; }
+      .value { font-size: 21px; }
+      .active { font-weight: 700; fill:#184ac5; }
+      .model { font-weight: 700; fill:#066953; }
+      .route { stroke-width: 3; fill:none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1038" height="286" rx="18" fill="#f7f9fc" stroke="#d8e1eb"/>
+  <path d="M518 25V263" stroke="#d5dfeb"/>
+  <text class="section" x="30" y="38">EXPECTED COST</text>
+  <text class="section" x="553" y="38">JOINT ASSIGNMENT</text>
+  <g text-anchor="middle" class="column">
+    <text x="58" y="81">Alert</text>
+    <text x="144" y="81">Risk</text>
+    <text x="254" y="81">Auto</text>
+    <text x="353" y="81">R1</text>
+    <text x="452" y="81">R2</text>
+    <text x="580" y="81">Alert</text>
+    <text x="829" y="81">Decision</text>
+    <text x="978" y="81">Cost</text>
+  </g>
+  <path d="M30 95H488M30 151H488M30 207H488M553 95H1010M553 151H1010M553 207H1010" stroke="#dee5ef"/>
+  <rect x="416" y="104" width="72" height="38" rx="7" fill="#e1eaff"/>
+  <rect x="317" y="160" width="72" height="38" rx="7" fill="#e1eaff"/>
+  <rect x="218" y="216" width="72" height="38" rx="7" fill="#d9f3ea"/>
+  <g class="value" text-anchor="middle">
+    <g font-weight="700">
+      <text x="58" y="130">A</text><text x="58" y="186">B</text><text x="58" y="242">C</text>
+    </g>
+    <text x="144" y="130">9%</text><text x="144" y="186">8%</text><text x="144" y="242">95%</text>
+    <text x="254" y="130">9.0</text><text x="353" y="130">2.0</text><text class="active" x="452" y="130">3.0</text>
+    <text x="254" y="186">8.0</text><text class="active" x="353" y="186">2.5</text><text x="452" y="186">8.5</text>
+    <text class="model" x="254" y="242">0.5</text><text x="353" y="242">1.2</text><text x="452" y="242">1.3</text>
+  </g>
+  <g class="value" text-anchor="middle" font-weight="700">
+    <text x="580" y="130">A</text><text x="580" y="186">B</text><text x="580" y="242">C</text>
+  </g>
+  <g fill="#285de1">
+    <circle cx="610" cy="179" r="5"/>
+    <path d="M610 179C677 179 678 123 748 123" class="route" stroke="#285de1"/>
+    <path d="M748 116L759 123 748 130Z"/>
+    <path d="M610 123C677 123 678 179 748 179" stroke-width="11" stroke="#f7f9fc" fill="none"/>
+    <path d="M610 123C677 123 678 179 748 179" class="route" stroke="#285de1"/>
+    <path d="M748 172L759 179 748 186Z"/>
+    <circle cx="610" cy="123" r="5"/>
+  </g>
+  <circle cx="610" cy="235" r="5" fill="#078268"/>
+  <path d="M610 235H748" class="route" stroke="#078268"/>
+  <path d="M748 228L759 235 748 242Z" fill="#078268"/>
+  <g text-anchor="middle" font-size="20">
+    <text x="829" y="130">Analyst R1</text><text x="829" y="186">Analyst R2</text><text x="829" y="242">Auto flag</text>
+    <text class="active" x="978" y="130">2.5</text><text class="active" x="978" y="186">3.0</text><text class="model" x="978" y="242">0.5</text>
+  </g>
+</svg>

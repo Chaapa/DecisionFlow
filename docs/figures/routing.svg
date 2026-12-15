@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="270" viewBox="0 0 1040 270" role="img" aria-labelledby="title description">
+  <title id="title">How DecisionFlow routes a FiFAR shift</title>
+  <desc id="description">Fraud risk and analyst error estimates determine the expected cost of each action. Min-cost flow respects the limits of ten analysts and a 10% cap. Of 4,457 alerts, 4,012 are handled automatically and 445 are reviewed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 4 0 8Z" fill="#72829a"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #162a47; }
+      .stage { font-size: 15px; font-weight: 700; fill: #596c83; letter-spacing: 1.1px; }
+      .label { font-size: 21px; font-weight: 700; }
+      .note { font-size: 17px; fill: #465e78; }
+      .num { font-size: 27px; font-weight: 700; }
+      .edge { stroke: #72829a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1038" height="268" rx="18" fill="#f7f9fc" stroke="#d8e1eb"/>
+  <text class="stage" x="30" y="38">ESTIMATES</text>
+  <text class="stage" x="305" y="38">COST PER ALERT</text>
+  <text class="stage" x="548" y="38">ASSIGNMENT</text>
+  <text class="stage" x="837" y="38">4,457 ALERTS</text>
+  <path class="edge" d="M257 97H265C282 97 269 150 296 150"/>
+  <path class="edge" d="M257 205H265C282 205 269 150 296 150"/>
+  <path class="edge" d="M498 150H538"/>
+  <path class="edge" d="M779 150H786C811 150 798 97 823 97"/>
+  <path class="edge" d="M779 150H786C811 150 798 205 823 205"/>
+  <rect x="29" y="57" width="228" height="80" rx="11" fill="#fff" stroke="#cedaea"/>
+  <rect x="29" y="165" width="228" height="80" rx="11" fill="#fff" stroke="#cedaea"/>
+  <text class="label" x="46" y="91">Fraud risk</text>
+  <text class="note" x="46" y="116">Calibrated probability</text>
+  <text class="label" x="46" y="199">Analyst errors</text>
+  <text class="note" x="46" y="224">Miss and false flag rates</text>
+  <rect x="305" y="75" width="193" height="151" rx="12" fill="#fff" stroke="#cedaea"/>
+  <g font-size="19">
+    <circle cx="328" cy="106" r="5" fill="#7386a4"/>
+    <text x="344" y="113">Clear</text>
+    <circle cx="328" cy="150" r="5" fill="#d97839"/>
+    <text x="344" y="157">Flag</text>
+    <circle cx="328" cy="194" r="5" fill="#254fec"/>
+    <text x="344" y="201">Send to review</text>
+  </g>
+  <path d="M322 128H481M322 172H481" stroke="#e4eaf1"/>
+  <rect x="548" y="75" width="231" height="151" rx="12" fill="#173877"/>
+  <g text-anchor="middle">
+    <text class="label" x="663.5" y="115" style="fill:#fff">Min-cost flow</text>
+    <path d="M572 132H755" stroke="#5772a7"/>
+    <text x="663.5" y="163" font-size="18" style="fill:#edf3ff">Per-analyst limits</text>
+    <text x="663.5" y="191" font-size="18" style="fill:#edf3ff">10% review cap</text>
+  </g>
+  <rect x="833" y="57" width="178" height="80" rx="11" fill="#eaf0fb"/>
+  <rect x="833" y="165" width="178" height="80" rx="11" fill="#dcf4eb"/>
+  <text class="num" x="851" y="94" style="fill:#214aad">4,012</text>
+  <text x="851" y="119" font-size="18">Automatic</text>
+  <text class="num" x="851" y="202" style="fill:#096f55">445</text>
+  <text x="851" y="227" font-size="18">Manual review</text>
+</svg>

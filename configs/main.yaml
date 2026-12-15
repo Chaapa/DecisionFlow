@@ -1,0 +1,10 @@
+# Frozen before opening held-out outcomes. All scenarios pair within a team.
+primary: "10% cap, joint vs cost at risk and top risk, full shift and first analyst offline (lost slots)"
+budgets: [0, 1, 5, 10, 20, 40]
+prices: [100, 10, 1]
+seed: 42
+random_seeds: [42, 137, 901]
+teams: all
+training_scenarios: all
+capacity_scenarios: all
+bootstrap_repeats: 200

@@ -1,0 +1,28 @@
+{
+  "budget": 2,
+  "prices": {"miss": 100, "false_flag": 10, "review": 1},
+  "capacity": {"R1": 1, "R2": 1},
+  "alerts": [
+    {
+      "id": "A", "risk": 0.09,
+      "errors": {
+        "R1": {"miss": 0.01, "false_flag": 0.1},
+        "R2": {"miss": 0.02, "false_flag": 0.2}
+      }
+    },
+    {
+      "id": "B", "risk": 0.08,
+      "errors": {
+        "R1": {"miss": 0.0725, "false_flag": 0.1},
+        "R2": {"miss": 0.765, "false_flag": 0.15}
+      }
+    },
+    {
+      "id": "C", "risk": 0.95,
+      "errors": {
+        "R1": {"miss": 0.001, "false_flag": 0.21},
+        "R2": {"miss": 0.002, "false_flag": 0.22}
+      }
+    }
+  ]
+}

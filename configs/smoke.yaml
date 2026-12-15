@@ -1,0 +1,4 @@
+teams: [1]
+training_scenarios: [1]
+capacity_scenarios: [hom]
+bootstrap_repeats: 0

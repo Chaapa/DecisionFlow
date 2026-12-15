@@ -1,0 +1,7 @@
+scenario,team,training,roster,Joint assignment,Top risk,Cost at risk,Greedy gain,Auto only
+cap,Identical,1,hom,5340.0,6550.0,5320.0,5520.0,5620.0
+cap,Shifted,1,hom,5560.0,6360.0,5340.0,5560.0,5620.0
+cap,Specialized,1,hom,5150.0,6450.0,5320.0,5150.0,5620.0
+offline 0,Identical,1,hom,5745.0,6445.0,5555.0,5505.0,5620.0
+offline 0,Shifted,1,hom,5535.0,6365.0,5555.0,5535.0,5620.0
+offline 0,Specialized,1,hom,5265.0,6545.0,5665.0,5265.0,5620.0

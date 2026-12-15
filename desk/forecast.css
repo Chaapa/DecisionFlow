@@ -1,0 +1,564 @@
+/* Review limit and risk model controls */
+.review-max,
+.forecast-key,
+.forecast-key span,
+.model-scope,
+.model-row em,
+.model-choice {
+  display: flex;
+  align-items: center;
+}
+.review-max {
+  gap: 5px;
+}
+.review-max svg {
+  color: #8590a1;
+}
+.review-max:hover,
+.review-max:hover svg {
+  color: var(--blue);
+}
+.split-lead .help {
+  align-self: center;
+}
+.model-button em,
+.model-button i,
+.model-row em {
+  font-style: normal;
+}
+.model-button i {
+  display: none;
+}
+.limit-equation,
+.model-choice {
+  background: #f0f5ff;
+  padding: 14px 16px;
+  border-radius: 9px;
+  color: #264166;
+}
+.limit-equation span,
+.model-choice div span {
+  display: block;
+  margin-top: 3px;
+}
+.review-total td {
+  font-weight: 620;
+  background: #f7f8fa;
+}
+.dialogbody .overflow + p {
+  margin-top: 13px;
+}
+
+/* Risk comparison */
+dialog.wide.model-dialog {
+  width: 765px;
+}
+.model-scope,
+.model-choice {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.model-scope {
+  color: var(--sub);
+  margin: 18px 0 9px;
+  font-size: 12px;
+}
+.model-scope b {
+  color: var(--ink);
+  margin-left: 3px;
+}
+.model-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.model-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 0.55fr 0.44fr 0.67fr 0.58fr 78px;
+  gap: 12px;
+  text-align: right;
+  align-items: center;
+  width: 100%;
+  min-height: 53px;
+  padding: 8px 13px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+.model-row > :first-child {
+  text-align: left;
+}
+.model-row strong {
+  font-weight: 570;
+}
+.model-row small {
+  display: block;
+  font-weight: 450;
+  margin-top: 2px;
+}
+.model-row em {
+  justify-content: flex-end;
+  color: var(--blue);
+  font-size: 12px;
+  gap: 4px;
+  font-weight: 590;
+}
+.model-row b {
+  font-size: 14px;
+}
+.model-row:hover {
+  background: #f7f9fe;
+}
+.model-row[aria-pressed="true"] {
+  background: var(--focus);
+  opacity: 1;
+}
+.model-row[aria-pressed="true"] strong,
+.model-row[aria-pressed="true"] em {
+  color: #1847d5;
+}
+.model-row:focus-visible {
+  outline-offset: -2px;
+}
+.model-head {
+  border-top: none;
+  min-height: 44px;
+  background: #f8f9fb;
+  line-height: 1.2;
+  color: var(--muted);
+  font-size: 12px;
+}
+.model-caption {
+  font-size: 12px;
+  padding-top: 11px;
+}
+.model-choice {
+  background: #f5f7fa;
+  color: var(--sub);
+  font-size: 12px;
+}
+.model-choice b {
+  font-size: 13px;
+  color: var(--ink);
+}
+.model-compare summary {
+  cursor: pointer;
+  font-weight: 550;
+  padding: 16px 0;
+  color: var(--ink);
+}
+.model-compare .actions {
+  border-top: 1px solid var(--rule);
+  margin: 0;
+  padding-top: 14px;
+}
+
+/* Compare the expected cost of fixed routes with the cost of the same routes in replay. */
+.forecast-body {
+  padding: 4px var(--pad) 19px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(393px, 1fr);
+  gap: 24px;
+}
+.forecast-plot,
+.forecast-values {
+  min-width: 0;
+}
+.forecast-key {
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 12px;
+  min-height: 22px;
+}
+.forecast-key span {
+  gap: 6px;
+}
+#forecastGraph {
+  position: relative;
+  height: 199px;
+  margin-top: 11px;
+  cursor: crosshair;
+  outline-offset: 3px;
+  touch-action: pan-y;
+}
+#forecastGraph svg {
+  display: block;
+  color: var(--muted);
+  fill: currentColor;
+  font:
+    11.5px Geist,
+    Arial,
+    sans-serif;
+}
+.forecast-values {
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+}
+.forecast-values > .between {
+  min-height: 22px;
+  margin-bottom: 8px;
+}
+.forecast-values .inline {
+  font-size: 11.5px;
+}
+.forecast-line {
+  display: grid;
+  grid-template-columns: minmax(115px, 1fr) 0.65fr 0.53fr 0.57fr;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-size: 13px;
+}
+.forecast-line > :first-child {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 535;
+}
+.forecast-line.labels,
+.forecast-line.labels span {
+  font-size: 11.5px;
+  font-weight: 445;
+  min-height: 28px;
+  color: var(--muted);
+}
+.forecast-line.net {
+  border: 0;
+  font-weight: 575;
+}
+.forecast-line.net > :first-child {
+  padding-left: 14px;
+}
+#forecastNote {
+  margin-top: 9px;
+  background: #f6f8fb;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--sub);
+  min-height: 55px;
+}
+#forecastNote b {
+  color: var(--ink);
+}
+@media (min-width: 976px) and (max-width: 1375px) {
+  .navbar {
+    gap: 18px;
+  }
+  .navbar .guide-button span {
+    display: none;
+  }
+  .navbar nav {
+    gap: clamp(12px, 1.9vw, 25px);
+  }
+}
+@media (min-width: 976px) and (max-width: 1200px) {
+  .navbar .sources,
+  .navbar .team-button {
+    gap: 5px;
+  }
+  .navbar .team-button {
+    padding-inline: 7px;
+  }
+  .navbar .team-button span {
+    display: none;
+  }
+  .navbar nav {
+    gap: 13px;
+  }
+}
+@media (min-width: 976px) and (max-width: 1090px) {
+  .navbar .model-button i {
+    display: block;
+  }
+  .navbar .model-button em {
+    display: none;
+  }
+  .navbar .guide-button {
+    padding: 4px;
+  }
+  .navbar .team-button .ico:first-child {
+    display: none;
+  }
+  .navbar {
+    gap: 12px;
+  }
+}
+@media (max-width: 1170px) {
+  .forecast-key {
+    gap: 7px 12px;
+    font-size: 11.5px;
+  }
+  .forecast-body {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) 384px;
+  }
+  .forecast-values {
+    padding-left: 14px;
+  }
+  .split-lead span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 975px) {
+  .forecast-body {
+    grid-template-columns: 1fr;
+  }
+  .forecast-plot {
+    padding-top: 2px;
+  }
+  .forecast-values {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  .forecast-values > .between {
+    margin-bottom: 3px;
+  }
+  .forecast-key {
+    gap: 7px 18px;
+    font-size: 12px;
+  }
+  .forecast-line,
+  .forecast-line.labels {
+    min-height: 33px;
+  }
+  #forecastNote {
+    min-height: 38px;
+  }
+  .budget-row .slider {
+    min-width: 90px;
+  }
+  .budget-row {
+    min-width: 0;
+  }
+  .controls .tweaks {
+    gap: 7px;
+  }
+  .review-max {
+    gap: 4px;
+  }
+}
+@media (max-width: 819px) and (min-width: 740px) {
+  .controls .tweaks .toggle {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .controls .tweaks {
+    gap: 6px;
+  }
+  .budget-row,
+  .budget-row > .row {
+    gap: 5px;
+  }
+  .controls .review-max {
+    font-size: 11.5px;
+    padding-left: 6px;
+  }
+  .controls .slider {
+    gap: 4px;
+  }
+}
+@media (max-width: 739px) {
+  .forecast-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .forecast-panel .head {
+    padding-bottom: 10px;
+  }
+  #forecastGraph {
+    height: 185px;
+  }
+  .model-row {
+    gap: 7px;
+    font-size: 12px;
+    grid-template-columns: minmax(132px, 1fr) 0.53fr 0.43fr 0.62fr 0.53fr 61px;
+    padding-inline: 9px;
+  }
+  .model-row b {
+    font-size: 13px;
+  }
+  .model-row small {
+    font-size: 11px;
+  }
+  .navbar .team-button span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .model-head {
+    display: none;
+  }
+  .model-row:not(.model-head) {
+    grid-template-columns: repeat(4, 1fr);
+    text-align: left;
+    gap: 7px 5px;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .model-row:nth-child(2) {
+    border: 0;
+  }
+  .model-row strong {
+    grid-column: span 3;
+  }
+  .model-row em {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .model-row [data-label]::before {
+    content: attr(data-label);
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    font-weight: 450;
+    margin-bottom: 2px;
+  }
+  .model-scope {
+    gap: 4px;
+  }
+  .model-choice {
+    padding: 10px;
+  }
+  .model-compare .actions {
+    flex-wrap: wrap;
+  }
+  .forecast-values .forecast-line {
+    font-size: 12px;
+    grid-template-columns: 1.45fr 0.83fr 0.71fr 0.7fr;
+    gap: 4px;
+  }
+  .forecast-line.labels span {
+    font-size: 11px;
+  }
+  .forecast-line.net > :first-child {
+    padding-left: 0;
+  }
+  .forecast-panel .panel-bottom {
+    gap: 10px;
+  }
+  .forecast-panel .panel-bottom .link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 525px) {
+  .navbar .model-button i {
+    display: block;
+  }
+  .navbar .model-button em,
+  .navbar .model-button .ico:first-child {
+    display: none;
+  }
+  .navbar .sources {
+    gap: 4px;
+  }
+  .navbar .guide-button {
+    margin-right: 0;
+  }
+  .navbar .team-button {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+  .budget-row > .row,
+  .budget-row {
+    gap: 4px;
+  }
+  .budget-row .review-max {
+    padding-left: 6px;
+  }
+  .forecast-line > :first-child {
+    line-height: 1.2;
+  }
+  .forecast-key span {
+    gap: 5px;
+  }
+  .forecast-key {
+    font-size: 11.5px;
+    gap: 6px 9px;
+  }
+}
+@media (max-width: 430px) {
+  .navbar .team-button .ico:first-child {
+    display: none;
+  }
+  .navbar .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .navbar .brand svg {
+    width: 19px;
+  }
+  .controls .budget-row {
+    gap: 5px;
+  }
+  .budget-row .slider {
+    min-width: 0;
+    gap: 4px;
+  }
+  .controls .review-max {
+    padding-left: 5px;
+    font-size: 11px;
+  }
+  .forecast-values .forecast-line {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 375px) {
+  .navbar .brand {
+    font-size: 14px;
+  }
+  .navbar .model-button .ico:last-child {
+    display: none;
+  }
+  .navbar .guide-button {
+    padding-inline: 2px;
+  }
+  .controls .budget-row .step {
+    display: none;
+  }
+  .controls .budget-row {
+    gap: 4px;
+  }
+  .forecast-key {
+    font-size: 11px;
+  }
+  .forecast-values .forecast-line {
+    font-size: 11px;
+  }
+  .forecast-line.labels span {
+    font-size: 10px;
+  }
+}
+.forecast-hint {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.forecast-controls .select {
+  min-height: 32px;
+}
+.forecast-controls .select select {
+  height: 31px;
+  font-size: 12px;
+}
+@media (max-width: 400px) {
+  .forecast-controls {
+    gap: 5px;
+  }
+  .forecast-controls .select select {
+    font-size: 11px;
+    padding-left: 7px;
+    padding-right: 25px;
+  }
+  .forecast-controls .tabs button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+}

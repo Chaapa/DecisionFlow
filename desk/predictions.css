@@ -1,0 +1,612 @@
+/* Time series keep the same strategy colors as the rest of the desk. */
+.with-predictions .trends-body {
+  grid-template-columns: minmax(0, 1fr) clamp(370px, 33%, 465px);
+  gap: 20px;
+}
+.with-predictions .trend-lines {
+  min-height: 218px;
+}
+.with-predictions .head {
+  padding-bottom: 10px;
+}
+.with-predictions .period-tools {
+  padding-bottom: 10px;
+}
+.trend-switch {
+  flex-wrap: wrap;
+}
+.trend-switch .tabs {
+  margin-right: 5px;
+}
+.trend-switch .tabs button {
+  min-width: 61px;
+}
+.trend-switch .line-type,
+.gap-key,
+.known-review {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 460;
+}
+.trend-switch .line-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.trend-switch .line-type i {
+  display: inline-block;
+  width: 21px;
+  border-top: 2px solid #536376;
+}
+.month-key {
+  padding-left: 14px;
+  min-width: 0;
+}
+.month-line {
+  display: grid;
+  grid-template-columns: minmax(128px, 1.02fr) minmax(0, 1.64fr);
+  gap: 4px;
+  align-items: center;
+  padding: 5px 6px;
+}
+.month-line .legend-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  text-align: right;
+  font-size: inherit;
+  letter-spacing: -0.02em;
+  min-width: 0;
+}
+.month-line .legend-numbers > * {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.month-line .legend-numbers span:first-child {
+  color: var(--sub);
+}
+.month-line .legend-numbers b {
+  font-weight: 610;
+}
+.month-line[aria-pressed="false"] .legend-numbers {
+  opacity: 0.64;
+}
+.month-line.series-title {
+  min-height: 27px;
+  font-size: 11.5px;
+  padding-block: 2px;
+  color: var(--muted);
+}
+.month-key .series-toggle {
+  min-height: 32px;
+}
+.show-gaps .legend-numbers > *:last-child {
+  font-weight: 650;
+}
+.show-gaps .legend-numbers b {
+  font-weight: 460;
+}
+.with-predictions .series-title .legend-numbers span {
+  color: inherit;
+}
+.forecast-caption {
+  margin: 0 var(--pad) 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+}
+.forecast-caption b {
+  color: var(--ink);
+}
+.prediction-table .gap-bar {
+  width: 16%;
+}
+.prediction-table .gap-bar div {
+  position: relative;
+  height: 9px;
+  background: #f3f5f8;
+  border-radius: 2px;
+}
+.gap-bar div:before {
+  content: "";
+  position: absolute;
+  inset: -3px 50% -3px auto;
+  border-left: 1px solid #9faabd;
+}
+.gap-bar i {
+  position: absolute;
+  height: 100%;
+  background: currentColor;
+  top: 0;
+  border-radius: 2px;
+}
+.prediction-table th:last-child span:first-child {
+  float: left;
+}
+.prediction-table td:nth-child(4) button,
+.prediction-table td:nth-child(5) button {
+  font-weight: 580;
+}
+.prediction-table td:nth-child(3) button {
+  color: var(--sub);
+}
+/* Paired differences */
+.pair-delta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.pair-delta button {
+  display: grid;
+  align-content: end;
+  text-align: right;
+  gap: 4px;
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.pair-delta span {
+  line-height: 1.3;
+}
+.pair-delta button:hover span {
+  color: var(--blue);
+}
+.pair-delta button .ico {
+  vertical-align: -1px;
+}
+.pair-delta strong {
+  line-height: 1.15;
+}
+.forecast-legend {
+  gap: 8px 18px;
+}
+.difference-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 530;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.difference-switch:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.delta-equations {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  color: var(--sub);
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.delta-equations b {
+  text-align: right;
+  font-weight: 570;
+}
+.delta-equations :nth-last-child(-n + 2) {
+  border-top: 1px solid var(--rule);
+  padding-top: 7px;
+}
+@media (max-width: 1150px) {
+  .with-predictions .trends-body {
+    grid-template-columns: minmax(0, 1fr) 359px;
+    gap: 13px;
+  }
+  .month-key {
+    padding-left: 10px;
+  }
+  .month-line {
+    grid-template-columns: minmax(125px, 1fr) minmax(0, 1.65fr);
+    font-size: 12px;
+  }
+  .pair-delta {
+    gap: 9px;
+  }
+  .pair-delta button {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 975px) {
+  .with-predictions .trends-body {
+    grid-template-columns: minmax(0, 1fr) 333px;
+    gap: 11px;
+  }
+  .month-key {
+    padding-left: 8px;
+  }
+  .month-line {
+    padding: 4px;
+    grid-template-columns: 122px minmax(0, 1fr);
+    font-size: 11.5px;
+  }
+  .month-line.series-title {
+    font-size: 10.8px;
+  }
+  .month-line > span:first-child {
+    gap: 5px;
+  }
+  .month-key .series-toggle {
+    min-height: 31px;
+  }
+  .trend-switch.row {
+    gap: 11px;
+  }
+  .pair-delta span {
+    font-size: 11px;
+  }
+  .pair-delta {
+    gap: 8px;
+  }
+  .pair-delta b {
+    font-size: 25px;
+  }
+  .pair-delta strong {
+    font-size: 17px;
+  }
+  .all-rules .plot-actions {
+    gap: 8px;
+  }
+  .all-rules .tabs button {
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+  .forecast-caption {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 780px) {
+  .with-predictions .trends-body {
+    grid-template-columns: minmax(0, 1fr) 319px;
+    gap: 8px;
+  }
+  .month-line {
+    grid-template-columns: 116px minmax(0, 1fr);
+    font-size: 11px;
+  }
+  .month-line.series-title {
+    font-size: 10.6px;
+  }
+  .month-key {
+    padding-left: 6px;
+  }
+  .with-predictions .head .sub {
+    max-width: 315px;
+  }
+}
+@media (max-width: 739px) {
+  .with-predictions .trends-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .with-predictions .head .sub {
+    max-width: none;
+  }
+  .month-key {
+    display: flex;
+    padding-left: 0;
+    gap: 0;
+  }
+  .month-line {
+    font-size: 12px;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 1.8fr);
+    gap: 3px;
+  }
+  .month-line.series-title {
+    font-size: 11px;
+  }
+  .month-key .series-toggle {
+    min-height: 30px;
+  }
+  .with-predictions .trend-lines {
+    min-height: 187px;
+  }
+  .trend-switch .tabs {
+    margin-right: 0;
+  }
+  .trend-switch.row {
+    gap: 9px;
+  }
+  .trend-switch .line-type,
+  .gap-key {
+    font-size: 11.5px;
+  }
+  .trend-switch .line-type i {
+    width: 15px;
+  }
+  .trend-switch .tabs button {
+    min-width: 45px;
+    padding: 5px 9px;
+  }
+  .forecast-caption {
+    gap: 5px;
+  }
+  .strategy-table.prediction-table tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .strategy-table.prediction-table .gap-bar {
+    width: 100%;
+    grid-column: 1/-1;
+    border: 0;
+    padding: 3px 0 0;
+  }
+  .strategy-table.prediction-table .gap-bar div {
+    height: 5px;
+  }
+  .pair-delta {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr) auto;
+  }
+  .pair-delta b {
+    font-size: 23px;
+  }
+  .pair-delta strong {
+    font-size: 16px;
+  }
+  .forecast-legend .forecast-key {
+    flex: auto;
+  }
+}
+@media (max-width: 570px) {
+  .with-predictions .period-tools:has(.trend-switch) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 7px 10px;
+  }
+  .trend-switch.row {
+    display: contents;
+  }
+  .trend-switch .tabs {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: start;
+  }
+  .trend-switch + .link {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .trend-switch .trace-groups,
+  .trend-switch .gap-key {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .with-predictions .period-tools > .known-review {
+    min-width: 0;
+  }
+  .all-rules .plot-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .all-rules .tabs {
+    justify-content: space-between;
+    flex: auto;
+  }
+  .all-rules .tabs button {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  .pair-delta span {
+    font-size: 10.5px;
+  }
+  .pair-delta button {
+    padding-left: 7px;
+  }
+  .pair-delta button .ico {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .month-line {
+    grid-template-columns: 113px minmax(0, 1fr);
+    font-size: 11px;
+  }
+  .month-line.series-title {
+    font-size: 10.5px;
+  }
+  .pair-delta b {
+    font-size: 21px;
+  }
+  .pair-delta strong {
+    font-size: 15px;
+  }
+  .pair-delta button {
+    padding-left: 6px;
+  }
+  .pair-delta {
+    gap: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .month-line {
+    grid-template-columns: 100px minmax(0, 1fr);
+    font-size: 10.5px;
+  }
+  .month-line > span:first-child {
+    white-space: normal;
+    text-align: left;
+  }
+  .month-line.series-title {
+    font-size: 10px;
+  }
+  .trend-switch .line-type i {
+    width: 11px;
+  }
+  .all-rules .tabs button {
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+}
+/* One control and value per line. A shared gap compares both values in the pair. */
+.trace-groups {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.trace-groups .line-type {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-weight: 520;
+}
+.trace-groups .line-type:hover {
+  background: #f4f6fb;
+  border-color: #cdd4de;
+}
+.trace-groups .line-type small {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.trace-groups .predict i {
+  border-top-style: dashed;
+}
+.trace-key {
+  --gap-width: 21%;
+  --value-width: 23%;
+  font-variant-numeric: tabular-nums;
+  gap: 0;
+}
+.trace-head {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) var(--value-width) var(--gap-width);
+  gap: 0;
+  min-height: 24px;
+  padding: 0;
+  line-height: 1.2;
+}
+.trace-head span {
+  padding: 0 6px;
+}
+.trace-head span:not(:first-child) {
+  text-align: right;
+}
+.trace-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gap-width);
+  padding: 2px 0;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+}
+.trace-toggle {
+  line-height: 1.2;
+  flex-wrap: nowrap;
+  text-align: left;
+  min-width: 0;
+}
+.trace-toggle > span {
+  min-width: 0;
+}
+.trace-toggle > span > span {
+  white-space: normal;
+}
+.trace-toggle i {
+  flex-shrink: 0;
+}
+.trace-toggle[data-predicted="true"] > span {
+  font-weight: 425;
+}
+.trace-toggle[data-predicted="true"] i {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--series) 8%, white);
+  color: var(--series);
+}
+.trace-toggle[data-predicted="true"][aria-pressed="false"] i {
+  color: transparent;
+  background: white;
+}
+.trace-toggle[aria-pressed="false"] {
+  color: #767e8c;
+}
+.trace-toggle[aria-pressed="false"]:hover {
+  color: var(--ink);
+}
+.trace-pair .trace-toggle {
+  grid-column: 1;
+  min-height: 21px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.trace-pair .trace-toggle[data-predicted="true"] b {
+  font-weight: 450;
+}
+.trace-pair [data-gap] {
+  grid-area: 1/2/3/3;
+  text-align: right;
+  font-size: 12px;
+  padding-right: 6px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.trace-pair:has([aria-pressed="false"]):not(:has([aria-pressed="true"]))
+  [data-gap] {
+  color: var(--muted);
+}
+.forecast-key.pair-lines {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1px 14px;
+}
+.forecast-key.pair-difference {
+  grid-template-columns: 1fr;
+}
+.pair-lines .trace-toggle {
+  min-height: 24px;
+  padding: 3px 4px;
+  font-size: inherit;
+  justify-content: flex-start;
+}
+.pair-lines .trace-toggle > span::after {
+  content: "";
+  width: 18px;
+  border-top: 2px solid var(--series);
+  opacity: 0.9;
+}
+.pair-lines .trace-toggle[data-predicted="true"] > span::after {
+  border-top-style: dashed;
+}
+.pair-lines .trace-toggle[aria-pressed="false"] > span::after {
+  opacity: 0.25;
+}
+@media (max-width: 975px) {
+  .trace-pair .trace-toggle,
+  .trace-pair [data-gap] {
+    font-size: 11.5px;
+  }
+  .trace-key .trace-head {
+    font-size: 11px;
+  }
+}
+@media (max-width: 739px) {
+  .trace-pair .trace-toggle {
+    min-height: 27px;
+  }
+  .trace-key .trace-head {
+    font-size: 11px;
+  }
+  .trace-groups .line-type {
+    padding: 5px 6px;
+  }
+  .pair-lines .trace-toggle > span::after {
+    display: none;
+  }
+  .forecast-key.pair-lines {
+    gap: 2px 6px;
+  }
+}
+@media (max-width: 400px) {
+  .trace-pair .trace-toggle,
+  .trace-pair [data-gap] {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .trace-head span {
+    padding-inline: 3px;
+  }
+  .trace-groups .line-type {
+    gap: 4px;
+  }
+}

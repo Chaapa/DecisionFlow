@@ -3,25 +3,41 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from decisionflow.experiment import load_forecast, write_json
+from decisionflow.desk import generated_demo
+from decisionflow.experiment import write_json
 from decisionflow.policies import JOINT
+
+
+def demo_models(base):
+    files = generated_demo(base)
+    if not files:
+        raise ValueError("Expected a complete demo run for all three teams")
+    models = {}
+    for mode, path in files.items():
+        forecast = base / "demo" / f"{mode.lower()}.npz"
+        # A dependency update changes the run ID even for identical predictions.
+        with (
+            np.load(path, allow_pickle=False) as fresh,
+            np.load(forecast, allow_pickle=False) as bundled,
+        ):
+            if set(fresh.files) != set(bundled.files) or any(
+                not np.array_equal(fresh[k], bundled[k])
+                for k in fresh.files
+                if k != "run_id"
+            ):
+                raise ValueError(f"Different forecast data for {forecast.name}")
+        models[mode.lower()] = json.loads(
+            path.with_name("model.json").read_text(encoding="utf-8")
+        )
+    return models
 
 
 def build(base=Path(".")):
     catalog = base / "demo"
-    models = {}
-    for forecast in catalog.glob("*.npz"):
-        folder = base / "runs/demo" / forecast.stem
-        generated = load_forecast(folder / "forecast.npz")
-        if generated[3:] != load_forecast(forecast)[3:]:
-            raise ValueError(
-                f"Different source, mode, seed or run ID for {forecast.name}"
-            )
-        models[forecast.stem] = json.loads(
-            (folder / "model.json").read_text(encoding="utf-8")
-        )
+    models = demo_models(base)
     source = base / "runs/fifar"
     meta = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
     cfg = meta["config"]

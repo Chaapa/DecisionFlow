@@ -1,6 +1,7 @@
 """Regression checks for the live views and offline JSON integration."""
 
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +10,7 @@ import pytest
 from decisionflow.desk import available, compare_teams, view
 from decisionflow.policies import JOINT, POLICIES, RISK, TOP
 from decisionflow.route import _unique, propose
+from scripts.desk_snapshot import demo_models
 
 ROOT = Path(__file__).parents[1]
 DEMO = ROOT / "demo/specialized.npz"
@@ -256,6 +258,43 @@ def test_single_queue_and_team_profiles(tmp_path):
     assert all(
         file.parent == tmp_path / "demo" for file, root in available(tmp_path).values()
     )
+
+
+def test_refreshed_demo_must_match_the_bundled_predictions(tmp_path):
+    modes = ["Specialized", "Identical", "Shifted"]
+    catalog = tmp_path / "demo"
+    shutil.copytree(ROOT / "demo", catalog)
+    run = tmp_path / "runs/demo"
+    run.mkdir(parents=True)
+    manifest = run / "manifest.json"
+    manifest.write_text('{"status":', encoding="utf-8")
+    assert all(path.parent == catalog for path, _ in available(tmp_path).values())
+
+    info = {
+        "status": "complete",
+        "run_id": "new",
+        "config": {"seed": 42, "modes": modes},
+    }
+    manifest.write_text(json.dumps(info), encoding="utf-8")
+    for mode in modes:
+        folder = run / mode.lower()
+        folder.mkdir()
+        with np.load(catalog / f"{mode.lower()}.npz", allow_pickle=False) as stored:
+            arrays = {**stored, "run_id": "new"}
+        file = folder / "forecast.npz"
+        np.savez(file, **arrays)
+        (folder / "model.json").write_text("{}", encoding="utf-8")
+
+    assert set(demo_models(tmp_path)) == {mode.lower() for mode in modes}
+    arrays["p"][0] /= 2
+    np.savez(file, **arrays)
+    with pytest.raises(ValueError, match="Different forecast data"):
+        demo_models(tmp_path)
+
+    file.write_bytes(b"")
+    assert all(path.parent == catalog for path, _ in available(tmp_path).values())
+    with pytest.raises(ValueError, match="complete demo"):
+        demo_models(tmp_path)
 
 
 def test_team_comparison_respects_live_controls():

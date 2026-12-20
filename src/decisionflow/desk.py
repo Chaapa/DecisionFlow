@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from zipfile import BadZipFile
 
 import numpy as np
 
@@ -68,26 +69,37 @@ def tutorial():
     ]
 
 
-def available(base):
-    """Use one synthetic cohort across all team scenarios, even after a partial run."""
+def generated_demo(base):
+    """Return a complete set of matching synthetic forecasts or None."""
     run = base / "runs/demo"
     files = {m: run / m.lower() / "forecast.npz" for m in MODES}
     manifest = run / "manifest.json"
-    if manifest.is_file():
+    try:
         info = json.loads(manifest.read_text(encoding="utf-8"))
-        if (
-            info.get("status") == "complete"
-            and set(MODES) <= set(info["config"]["modes"])
-            and all(p.is_file() for p in files.values())
+        if info["status"] != "complete" or not set(MODES).issubset(
+            info["config"]["modes"]
         ):
-            for file in files.values():
-                with np.load(file, allow_pickle=False) as bundle:
-                    if str(bundle["run_id"]) != info["run_id"]:
-                        break
-            else:
-                return {mode: (file, None) for mode, file in files.items()}
+            return None
+        for mode, file in files.items():
+            _, _, _, saved_mode, seed, run_id = load_forecast(file)
+            if (saved_mode, seed, run_id) != (
+                mode,
+                info["config"]["seed"],
+                info["run_id"],
+            ):
+                return None
+    except (OSError, EOFError, BadZipFile, ValueError, KeyError, TypeError):
+        # A local generation may have stopped midway through writing a file.
+        return None
+    return files
 
-    return {m: (base / "demo" / f"{m.lower()}.npz", None) for m in MODES}
+
+def available(base):
+    """Use one synthetic cohort across all team scenarios, even after a partial run."""
+    files = generated_demo(base) or {
+        m: base / "demo" / f"{m.lower()}.npz" for m in MODES
+    }
+    return {mode: (file, None) for mode, file in files.items()}
 
 
 def joined_forecast(months):

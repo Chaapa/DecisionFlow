@@ -113,7 +113,7 @@ For example, the default fifth-month **Joint assignment** plan costs 5,150 units
 
 **ML metrics** evaluates final decisions after routing. **Model quality** uses only risk estimates and cohort labels, so changing the routing policy leaves these measures unchanged. The Brier score averages squared probability errors. Average precision summarizes fraud ranking. The fraud rate chart compares observed prevalence with mean predicted risk.
 
-To refresh the bundled metadata and aggregate from matching completed runs, verify both output folders first and run `python scripts/desk_snapshot.py` from the repository root. The [shadow routing guide](integration.md) describes the separate JSON interface for a new batch.
+To refresh the bundled metadata and aggregate, verify both output folders first and run `python scripts/desk_snapshot.py` from the repository root. Run IDs include the code hash, Python version and package versions. A rerun can reproduce the published tables with a different ID. The script checks all three forecasts against the new demo manifest and compares every array except the run ID with its bundled counterpart. It keeps the original forecast files intact. The [shadow routing guide](integration.md) describes the separate JSON interface for a new batch.
 
 ## Estimation
 

@@ -172,7 +172,7 @@ const outcomeText = (i) =>
 const send = (kind, more = {}) =>
   parent.postMessage(
     { isStreamlitMessage: true, type: "streamlit:" + kind, ...more },
-    "*",
+    window.location.origin,
   );
 const resize = () =>
   send("setFrameHeight", {

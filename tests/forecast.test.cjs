@@ -8,6 +8,44 @@ const source = (name) =>
   fs.readFileSync(path.resolve(__dirname, "../desk", name), "utf8");
 const code = [source("trends.js"), source("forecast.js")].join("\n");
 
+test("Only the Streamlit parent on this origin can render the desk", () => {
+  const origin = "http://127.0.0.1:8501";
+  const listeners = {};
+  const parent = {
+    postMessage(message, target) {
+      assert.equal(target, origin);
+      assert.equal(message.type, "streamlit:componentReady");
+    },
+  };
+  const ctx = vm.createContext({
+    parent,
+    window: {
+      location: { origin },
+      addEventListener: (key, fn) => (listeners[key] = fn),
+    },
+    document: {
+      getElementById: () => ({ setAttribute() {} }),
+      addEventListener() {},
+      fonts: { ready: Promise.resolve() },
+      body: { classList: { remove() {} } },
+    },
+    forecastPoint: null,
+    renders: 0,
+  });
+  vm.runInContext(
+    source("core.js") + "\n" + source("desk.js") +
+      "\nrender = () => renders++; redraw = () => {};",
+    ctx,
+  );
+  const data = { type: "streamlit:render", args: { data: {} } };
+  listeners.message({ source: parent, origin: "https://example.org", data });
+  listeners.message({ source: {}, origin, data });
+  listeners.message({ source: parent, origin, data: null });
+  assert.equal(ctx.renders, 0);
+  listeners.message({ source: parent, origin, data });
+  assert.equal(ctx.renders, 1);
+});
+
 function fixture(months, axis, metric, difference = false) {
   const elements = {
     forecastGraph: { clientHeight: 200, clientWidth: 570 },

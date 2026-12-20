@@ -520,7 +520,14 @@ $("app").onchange = (e) => {
   }
 };
 window.addEventListener("message", (e) => {
-  if (e.source !== parent || e.data.type !== "streamlit:render") return;
+  // Streamlit serves this component and its parent from the same origin.
+  if (
+    e.source !== parent ||
+    e.origin !== window.location.origin ||
+    e.data?.type !== "streamlit:render" ||
+    !e.data.args?.data
+  )
+    return;
   const a = e.data.args;
   if (waiting && waiting !== a.ack) return;
   const saved = waiting && a.file;
